@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpenseFlow | Finance Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <h2 class="logo">Expense<span>Flow</span></h2>
+            <nav>
+                <a href="#dashboard" class="active">▦ Dashboard</a>
+                <a href="#transactions">↔ Transactions</a>
+                <a href="#analytics">▥ Analytics</a>
+            </nav>
+            <div class="sidebar-bottom">
+                <p>PERSONAL FINANCE</p>
+                <h4>Manage your money smartly.</h4>
+            </div>
+        </aside>
+
+        <main class="main-content" id="dashboard">
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's your financial overview.</p>
+                </div>
+                <button id="addBtn" class="primary-btn">+ Add Transaction</button>
+            </header>
+
+            <section class="summary-cards">
+                <div class="card balance-card">
+                    <p>Total Balance</p>
+                    <h2 id="balance">₹0.00</h2>
+                    <span>Available balance</span>
+                </div>
+                <div class="card">
+                    <p>Total Income</p>
+                    <h2 id="income">₹0.00</h2>
+                    <span class="positive">Money received</span>
+                </div>
+                <div class="card">
+                    <p>Total Expenses</p>
+                    <h2 id="expenses">₹0.00</h2>
+                    <span class="negative">Money spent</span>
+                </div>
+            </section>
+
+            <section class="content-grid" id="analytics">
+                <div class="panel chart-panel">
+                    <h3>Expense Analytics</h3>
+                    <p>Spending by category</p>
+                    <div class="chart-wrap"><canvas id="expenseChart"></canvas></div>
+                </div>
+                <div class="panel">
+                    <h3>Quick Summary</h3>
+                    <div class="quick-item"><span>Transactions</span><strong id="transactionCount">0</strong></div>
+                    <div class="quick-item"><span>Average Expense</span><strong id="averageExpense">₹0.00</strong></div>
+                    <div class="quick-item"><span>Savings Rate</span><strong id="savingsRate">0%</strong></div>
+                </div>
+            </section>
+
+            <section class="panel transactions-panel" id="transactions">
+                <div class="section-heading">
+                    <div>
+                        <h3>Recent Transactions</h3>
+                        <p>Track your income and expenses</p>
+                    </div>
+                    <input type="text" id="searchInput" placeholder="Search transactions...">
+                </div>
+                <div class="filter-row">
+                    <select id="filterType">
+                        <option value="all">All Transactions</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expenses</option>
+                    </select>
+                    <select id="filterCategory">
+                        <option value="all">All Categories</option>
+                        <option>Food</option><option>Travel</option><option>Shopping</option>
+                        <option>Education</option><option>Bills</option><option>Salary</option><option>Other</option>
+                    </select>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr>
+                            <th>Title</th><th>Category</th><th>Date</th>
+                            <th>Type</th><th>Amount</th><th>Action</th>
+                        </tr></thead>
+                        <tbody id="transactionList">
+                            <tr><td colspan="6">No transactions yet.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal" id="transactionModal">
+        <div class="modal-content">
+            <div class="modal-heading">
+                <h2 id="modalTitle">Add Transaction</h2>
+                <button id="closeBtn" class="close-btn" aria-label="Close">×</button>
+            </div>
+            <form id="transactionForm">
+                <label for="title">Transaction Title</label>
+                <input type="text" id="title" placeholder="e.g. Grocery Shopping" required>
+                <label for="amount">Amount (₹)</label>
+                <input type="number" id="amount" placeholder="Enter amount" min="0.01" step="0.01" required>
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option>Food</option><option>Travel</option><option>Shopping</option>
+                    <option>Education</option><option>Bills</option><option>Salary</option><option>Other</option>
+                </select>
+                <label for="type">Transaction Type</label>
+                <select id="type" required>
+                    <option value="expense">Expense</option>
+                    <option value="income">Income</option>
+                </select>
+                <label for="date">Date</label>
+                <input type="date" id="date" required>
+                <button type="submit" class="primary-btn submit-btn">Save Transaction</button>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
